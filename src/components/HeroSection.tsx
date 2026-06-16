@@ -20,7 +20,7 @@ const HeroSection = (props: HeroProps) => {
           <p className='mb-20 max-[850px]:mb-2 roboto-medium-italic text-quote max-[600px]:text-center text-black dark:text-white'>“Never stop dreaming,<br/> never stop believing,<br/> never give up,<br/> never stop trying,<br/> and never stop learning.”<br/>– Roy Bennett</p>
         </div>
         <div className='w-1/2 max-[850px]:w-full max-[850px]:mb-6 flex justify-center -translate-y-[2svh]'>
-          <Image src={`/svg/${piecesRightFileName}`} width={700} height={350} alt="chess pieces" className='w-full h-auto max-w-[640px]' priority />
+          <Image src={`/svg/${piecesRightFileName}`} width={700} height={350} alt="chess pieces" className='w-full h-auto max-w-[640px]' priority fetchPriority="high" loading="eager" />
         </div>
       </div>
     </section>
