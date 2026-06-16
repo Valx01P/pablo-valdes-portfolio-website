@@ -37,6 +37,7 @@ const ExperienceSection = (props: ExperienceProps) => {
           src={`/images/${job.image}`}
           alt={`${job.company} — ${job.role}`}
           fill
+          quality={60}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className='object-cover object-center transition-transform duration-300 hover:scale-[1.03]'
         />
@@ -48,7 +49,7 @@ const ExperienceSection = (props: ExperienceProps) => {
     <section id='experience' className='pt-16 section-surface w-full text-black dark:text-white flex justify-center'>
       <div className='h-auto layout-container flex flex-col justify-center items-start px-4'>
         <div className='w-full flex max-[850px]:justify-center mb-8'>
-          <h1 className='text-black dark:text-white text-section-title merriweather-bold'>Experience</h1>
+          <h2 className='text-black dark:text-white text-section-title merriweather-bold'>Experience</h2>
         </div>
 
         <div className='w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[clamp(0.85rem,1.6vw,1.4rem)]'>

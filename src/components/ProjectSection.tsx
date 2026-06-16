@@ -48,6 +48,7 @@ const ProjectSection = (props: ProjectProps) => {
           src={`/images/${img}`}
           alt={`${p.title} preview`}
           fill
+          quality={60}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className='object-cover object-top transition-transform duration-300 hover:scale-[1.03]'
         />
@@ -59,7 +60,7 @@ const ProjectSection = (props: ProjectProps) => {
     <section id='projects' className='pt-16 section-surface w-full text-black dark:text-white flex justify-center'>
       <div className='h-auto layout-container flex flex-col justify-center items-start px-4'>
         <div className='w-full flex max-[850px]:justify-center mb-8'>
-          <h1 className='text-black dark:text-white text-section-title merriweather-bold'>Projects</h1>
+          <h2 className='text-black dark:text-white text-section-title merriweather-bold'>Projects</h2>
         </div>
 
         <div className='w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[clamp(0.85rem,1.6vw,1.4rem)]'>
@@ -69,7 +70,7 @@ const ProjectSection = (props: ProjectProps) => {
               <div className='flex flex-col gap-2.5 p-[clamp(0.9rem,1.8vw,1.25rem)] flex-1'>
                 <div className='flex items-baseline justify-between gap-2'>
                   <h3 className='text-black dark:text-white text-base roboto-bold leading-tight'>{p.title}</h3>
-                  <span className='text-black/45 dark:text-white/45 roboto-medium text-xs shrink-0'>{p.year}</span>
+                  <span className='text-black/60 dark:text-white/60 roboto-medium text-xs shrink-0'>{p.year}</span>
                 </div>
                 <p className='text-black/75 dark:text-white/70 text-[0.8rem] leading-relaxed line-clamp-3 flex-1'>{p.blurb}</p>
                 <div className='flex flex-wrap gap-1.5'>

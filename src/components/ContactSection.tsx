@@ -56,7 +56,7 @@ const ContactSection = (props: ContactProps) => {
     <section id='contact' className='pt-12 pb-24 section-surface w-full text-black dark:text-white flex justify-center'>
       <div className='h-auto layout-container flex flex-col justify-center align-middle px-4'>
         <div className='h-auto w-full flex flex-1 max-[850px]:justify-center mb-8'>
-          <h1 className='text-black dark:text-white text-section-title merriweather-bold'>Contact</h1>
+          <h2 className='text-black dark:text-white text-section-title merriweather-bold'>Contact</h2>
         </div>
         {/* Contact content */}
         <div className={`${props.swagMode && "swag-bg"} glass flex flex-col h-auto w-full mb-4 p-[clamp(1.1rem,2.6vw,2rem)] rounded-xl gap-4`}>
@@ -64,12 +64,12 @@ const ContactSection = (props: ContactProps) => {
             <div className='flex max-[1200px]:flex-col flex-row gap-8'>
               {/* CTA */}
               <div className='flex flex-col max-[1200px]:w-full max-[1200px]:pb-4 max-[1200px]:text-center max-[1200px]:pr-0 w-1/2 pr-8 gap-2'>
-                <h1 className='text-black dark:text-white text-xl roboto-bold'>Get In Touch</h1>
+                <h3 className='text-black dark:text-white text-xl roboto-bold'>Get In Touch</h3>
                 <p className='dark:text-white text-sm leading-relaxed'>Have a question or want to work together? Send me a message and let&apos;s talk!</p>
-                <h1 className='text-black dark:text-white text-xl roboto-bold pt-5'>Availability</h1>
+                <h3 className='text-black dark:text-white text-xl roboto-bold pt-5'>Availability</h3>
                 <p className='dark:text-white text-sm leading-relaxed'>Currently available for freelance or full-time positions. Contact me for any inquiries.</p>
                 <div>
-                  <h1 className='text-black dark:text-white text-xl roboto-bold flex-1 pt-5'>Let&apos;s Connect!</h1>
+                  <h3 className='text-black dark:text-white text-xl roboto-bold flex-1 pt-5'>Let&apos;s Connect!</h3>
                   <div className='flex max-[1200px]:justify-center justify-start items-center gap-4 pt-3'>
                     <a href='https://github.com/Valx01P' target="_blank" rel="noopener noreferrer" title='View my Github profile' className='flex text-black'>
                       <Image src={`/svg/${githubIconFileName}`} width={30} height={30} alt="github icon" className='hover:scale-125 opacity-85 hover:opacity-100' />

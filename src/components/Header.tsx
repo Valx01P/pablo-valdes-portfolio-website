@@ -1,4 +1,5 @@
 "use client";
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useResume } from '@/app/lib/resume';
@@ -15,8 +16,11 @@ type HeaderProps = {
   const linkedinIconFileName = props.darkMode ? 'linkedin-light.svg' : 'linkedin-dark.svg';
   const toggleIconFileName = props.darkMode ? 'sun-2.svg' : 'moon.svg';
 
-  // Function to handle smooth scrolling to section IDs
-  const scrollToSection = (sectionId: string) => {
+  // Smooth-scroll to a section while keeping the anchor's href intact so the
+  // links stay crawlable (search engines follow the href; we just intercept
+  // the click to animate instead of jumping).
+  const scrollToSection = (e: React.MouseEvent, sectionId: string) => {
+    e.preventDefault();
     const section = document.getElementById(sectionId);
     if (section) {
         section.scrollIntoView({ behavior: 'smooth' });
@@ -24,7 +28,8 @@ type HeaderProps = {
   };
 
   // The sticky header is always pinned in view, so scroll the window to reach the top.
-  const scrollToTop = () => {
+  const scrollToTop = (e: React.MouseEvent) => {
+    e.preventDefault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -33,14 +38,14 @@ type HeaderProps = {
       <nav className="layout-container mx-auto flex items-center justify-between py-2.5 px-4">
         {/* Title */}
         <div className="flex items-center w-1/4 max-lg:w-1/2 max-[520px]:hidden gap-5 justify-start">
-            <a onClick={scrollToTop} className='py-2 cursor-pointer'>
+            <a href="#hero" onClick={scrollToTop} className='py-2 cursor-pointer'>
                 <h1 className="roboto-black text-xl text-black dark:text-white whitespace-nowrap tracking-tight">
                     Pablo Valdes
                 </h1>
             </a>
         </div>
         <div className="flex items-center min-[520px]:hidden max-[520px]:w-1/4 max-[300px]:w-1/5 gap-5 justify-center">
-            <a onClick={scrollToTop} className='py-2 cursor-pointer'>
+            <a href="#hero" onClick={scrollToTop} className='py-2 cursor-pointer'>
                 <h1 className="items-center roboto-black text-xl text-black dark:text-white whitespace-nowrap tracking-tight">
                     PV
                 </h1>
@@ -50,13 +55,13 @@ type HeaderProps = {
     
         {/* Page Navigation */}
         <div className="flex w-1/2 items-center justify-center gap-[clamp(0.75rem,2vw,2.75rem)] max-lg:hidden">
-          <a onClick={scrollToTop} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>
+          <a href="#hero" onClick={scrollToTop} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>
             Home
           </a>
-          <a onClick={() => scrollToSection('experience')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>Experience</a>
-          <a onClick={() => scrollToSection('projects')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>Projects</a>
-          <a onClick={() => scrollToSection('about')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>About</a>
-          <a onClick={() => scrollToSection('contact')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>Contact</a>
+          <a href="#experience" onClick={(e) => scrollToSection(e, 'experience')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>Experience</a>
+          <a href="#projects" onClick={(e) => scrollToSection(e, 'projects')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>Projects</a>
+          <a href="#about" onClick={(e) => scrollToSection(e, 'about')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>About</a>
+          <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')} className='roboto-medium text-sm text-black text-transition-light dark:text-white dark:text-transition-dark cursor-pointer'>Contact</a>
         </div>
         
 

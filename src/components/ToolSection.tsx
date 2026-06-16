@@ -124,16 +124,16 @@ const ToolSection = (props: ToolProps) => {
     <section id='tools' className='pt-16 section-surface w-full text-black dark:text-white flex justify-center'>
       <div className='h-auto layout-container flex flex-col justify-center px-4'>
         <div className='w-full flex max-[850px]:justify-center mb-8'>
-          <h1 className='text-black dark:text-white text-section-title merriweather-bold'>My Skills</h1>
+          <h2 className='text-black dark:text-white text-section-title merriweather-bold'>My Skills</h2>
         </div>
 
         <div className={`${props.swagMode && "swag-bg"} glass rounded-xl p-[clamp(1.1rem,2.4vw,2rem)]`}>
           <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7'>
             {groups.map((group) => (
               <div key={group.title}>
-                <h2 className='text-black dark:text-white text-sm uppercase tracking-wider roboto-bold mb-3 pb-1 w-fit dark:border-gradient-bottom border-gradient-bottom-2'>
+                <h3 className='text-black dark:text-white text-sm uppercase tracking-wider roboto-bold mb-3 pb-1 w-fit dark:border-gradient-bottom border-gradient-bottom-2'>
                   {group.title}
-                </h2>
+                </h3>
                 <div className='flex flex-wrap gap-2'>
                   {group.skills.map(({ name, Icon }) => (
                     <span

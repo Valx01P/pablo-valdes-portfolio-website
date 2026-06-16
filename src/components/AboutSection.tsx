@@ -16,7 +16,7 @@ const AboutSection = (props: AboutProps) => {
     <section id='about' className='pt-16 section-surface w-full text-black dark:text-white flex justify-center'>
       <div className='h-auto layout-container flex flex-col justify-center px-4'>
         <div className='w-full flex max-[850px]:justify-center mb-8'>
-          <h1 className='text-black dark:text-white text-section-title merriweather-bold'>About</h1>
+          <h2 className='text-black dark:text-white text-section-title merriweather-bold'>About</h2>
         </div>
 
         <div className={`${props.swagMode && "swag-bg"} glass rounded-xl p-[clamp(1.1rem,2.6vw,2rem)] flex max-[900px]:flex-col gap-[clamp(1.25rem,3vw,2.5rem)] items-center`}>
@@ -29,7 +29,7 @@ const AboutSection = (props: AboutProps) => {
               I&apos;m a rising Senior at <span className='text-[var(--accent-bright)] roboto-medium'><a href="https://www.fiu.edu/" target="_blank" rel="noopener noreferrer">Florida International University</a></span>, pursuing a BS in Computer Science. I love speaking with others and working with enthusiastic, hardworking, and creative people. In my free time I&apos;ve helped others in their career goals, assisted numerous local software projects and developer groups, and dabbled in Robotics, AI, and lots of Full-Stack Web, Mobile, and Cloud development efforts.
             </p>
             <div className='pt-1'>
-              <h2 className='text-black dark:text-white text-sm roboto-bold tracking-wide'>Disclaimer:</h2>
+              <h3 className='text-black dark:text-white text-sm roboto-bold tracking-wide'>Disclaimer:</h3>
               <p className='text-black/65 dark:text-white/60 text-[clamp(0.78rem,0.72rem+0.3vw,0.9rem)] leading-relaxed italic'>
                 All opinions and comments expressed here are solely my own and do not represent or reflect the views, values, or policies of any organization(s) I&apos;m affiliated with.
               </p>

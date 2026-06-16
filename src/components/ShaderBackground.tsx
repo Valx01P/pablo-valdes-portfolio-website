@@ -108,9 +108,25 @@ const ShaderBackground = ({ darkMode }: Props) => {
     const gl = canvas.getContext("webgl", {
       antialias: false,
       alpha: false,
-      powerPreference: "low-power",
+      powerPreference: "high-performance",
     });
     if (!gl) return;
+
+    // Detect when WebGL is backed by a software rasterizer (SwiftShader /
+    // llvmpipe / Mesa). That happens in headless Chromium (Lighthouse), in VMs,
+    // and on machines without a usable GPU. There the fragment shader runs on
+    // the CPU, so a continuous rAF loop would pin the main thread (huge TBT).
+    // In that case we draw one frame and stop — the fog just holds still.
+    let software = false;
+    const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+    if (dbg) {
+      const renderer = String(
+        gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || ""
+      ).toLowerCase();
+      software = /swiftshader|software|llvmpipe|basic render|microsoft basic/.test(
+        renderer
+      );
+    }
 
     const vs = compile(gl, gl.VERTEX_SHADER, VERT);
     const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
@@ -138,15 +154,22 @@ const ShaderBackground = ({ darkMode }: Props) => {
     const uTime = gl.getUniformLocation(program, "u_time");
     const uDark = gl.getUniformLocation(program, "u_dark");
 
-    const reduced =
+    const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Render a single held frame (no animation loop) when the user asked for
+    // reduced motion OR when there's no GPU to run the shader on.
+    const reduced = prefersReduced || software;
+
     const resize = () => {
+      // Full-detail resolution. This is cheap on a real GPU, and machines
+      // without one only ever draw a single static frame (see `software`),
+      // so high resolution never costs us the continuous main-thread time.
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const w = Math.floor(window.innerWidth * dpr);
-      const h = Math.floor(window.innerHeight * dpr);
+      const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+      const h = Math.max(1, Math.floor(window.innerHeight * dpr));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -159,13 +182,17 @@ const ShaderBackground = ({ darkMode }: Props) => {
 
     let raf = 0;
     let start = performance.now();
+    let last = 0;
+    const frameInterval = 1000 / 30; // cap at ~30fps; the motion is slow
 
     const draw = (now: number) => {
+      if (!reduced) raf = requestAnimationFrame(draw);
+      if (!reduced && now - last < frameInterval) return;
+      last = now;
       const elapsed = reduced ? 8.0 : (now - start) / 1000;
       gl.uniform1f(uTime, elapsed);
       gl.uniform1f(uDark, darkRef.current ? 1.0 : 0.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (!reduced) raf = requestAnimationFrame(draw);
     };
 
     if (reduced) {

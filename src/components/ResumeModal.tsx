@@ -39,7 +39,7 @@ const ResumeModal = () => {
           <h2 className="text-white roboto-bold text-sm shrink-0">Resume</h2>
           <div className="flex items-center gap-2">
             <a
-              href={PDF}
+            href={PDF}
               download
               className="text-xs roboto-medium px-2.5 sm:px-3 py-1.5 rounded-md text-[var(--accent-bright)] border border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors whitespace-nowrap"
             >
