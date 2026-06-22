@@ -129,6 +129,34 @@ export const experience: Experience[] = [
 // keep their original walkthrough videos and detail pages.
 export const projects: Project[] = [
   {
+    slug: '/hack-university',
+    title: 'Hack University',
+    year: '2026',
+    blurb:
+      'A free all-in-one platform to learn to code and break into tech — interactive CS curriculum, a LeetCode-style judge, online compilers, and AI career tools.',
+    tags: ['Next.js', 'TypeScript', 'Node.js', 'Postgres', 'Docker', 'Stripe', 'OpenAI'],
+    image: 'hack-university-card.webp',
+    links: {
+      live: 'https://hackuniversity.dev',
+      post: 'https://www.linkedin.com/posts/pablovaldes01_tech-learntocode-codinginterview-share-7474640650836279296-WdiY',
+    },
+    walkthrough: null,
+    detail: [
+      {
+        heading: 'Description',
+        body: 'Hack University is a free platform for learning to code and landing your first tech job, all in one place: a complete interactive CS curriculum, a LeetCode-style practice platform, online compilers, cheatsheets, AI career tools, and a student community. The live app runs in open "explore" mode so anyone can jump in — no application, no account, no card required.',
+      },
+      {
+        heading: 'Tech Used',
+        body: 'Built with Next.js and TypeScript on the front end, with a Node.js and Express judge server running a self-hosted Piston engine in Docker for the isolated code sandbox. Data lives in Postgres (Drizzle ORM), auth supports email-code and Google sign-in, and Stripe powers the premium and live-collaboration billing. AI career tools run on OpenAI — and users can plug in their own API key to use the whole platform for $0.',
+      },
+      {
+        heading: 'Key takeaway',
+        body: 'Pulling 100+ courses, a real code judge, online compilers, live collaboration rooms, and AI tooling into one cohesive product — built to stay free for students while still supporting an optional hosted premium path.',
+      },
+    ],
+  },
+  {
     slug: '/centpoll',
     title: 'CentPoll',
     year: '2026',
