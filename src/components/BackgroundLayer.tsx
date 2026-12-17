@@ -1,12 +1,12 @@
 "use client";
 import { useTheme } from "@/app/lib/store";
-import ShaderBackground from "./ShaderBackground";
+import CasinoBackground from "./CasinoBackground";
 
-// Bridges the global theme store to the (client-only) WebGL background so the
-// noir shader can live in the server-rendered root layout.
+// Bridges the global theme store to the fixed casino backdrop so it can live in
+// the server-rendered root layout.
 const BackgroundLayer = () => {
-  const { darkMode } = useTheme();
-  return <ShaderBackground darkMode={darkMode} />;
+  const { darkMode, swagMode } = useTheme();
+  return <CasinoBackground darkMode={darkMode} swagMode={swagMode} />;
 };
 
 export default BackgroundLayer;

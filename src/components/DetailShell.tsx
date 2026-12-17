@@ -11,11 +11,11 @@ type Props = {
   children?: React.ReactNode;
 };
 
-// Shared layout for every project detail page: transparent over the noir shader,
+// Shared layout for every project detail page: transparent over the casino backdrop,
 // a glass content panel, a responsive walkthrough embed (or placeholder), the
 // project's links, and a footer. Title/tags/links/walkthrough come from data.
 const DetailShell = ({ slug, children }: Props) => {
-  const { darkMode } = useTheme();
+  const { darkMode, swagMode } = useTheme();
   const { open } = useLightbox();
   const currentYear = new Date().getFullYear();
   const project = projects.find((p) => p.slug === slug);
@@ -27,7 +27,7 @@ const DetailShell = ({ slug, children }: Props) => {
   const detailImage = (darkMode && project.imageDark) || project.image;
 
   return (
-    <main className={`${darkMode && "dark"} w-auto bg-transparent text-black dark:text-white min-h-screen`}>
+    <main className={`${darkMode && "dark"} ${swagMode ? "swag-on" : ""} w-auto bg-transparent text-black dark:text-white min-h-screen`}>
       <div className="py-10 min-h-screen flex flex-col items-center max-[430px]:ml-0 ml-[70px] max-[430px]:pt-[84px] px-[clamp(1rem,4vw,2rem)]">
         <div className="glass rounded-2xl w-full max-w-[920px] p-[clamp(1.1rem,3vw,2.25rem)]">
 

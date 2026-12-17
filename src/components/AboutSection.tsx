@@ -26,7 +26,7 @@ const AboutSection = (props: AboutProps) => {
               Hey there! I&apos;m Pablo Valdes, a Full-Stack Web Developer, with secondary interests in Cloud Computing, Robotics, and a strong interest in AI.
             </p>
             <p className='text-black dark:text-white text-[clamp(0.9rem,0.82rem+0.4vw,1.05rem)] leading-relaxed'>
-              I&apos;m a rising Senior at <span className='text-[var(--accent-bright)] roboto-medium'><a href="https://www.fiu.edu/" target="_blank" rel="noopener noreferrer">Florida International University</a></span>, pursuing a BS in Computer Science. I love speaking with others and working with enthusiastic, hardworking, and creative people. In my free time I&apos;ve helped others in their career goals, assisted numerous local software projects and developer groups, and dabbled in Robotics, AI, and lots of Full-Stack Web, Mobile, and Cloud development efforts.
+              I&apos;m a rising Senior at <span className='text-[var(--accent-bright)] roboto-medium underline underline-offset-2 decoration-[var(--accent-deep)] hover:decoration-[var(--accent-bright)]'><a href="https://www.fiu.edu/" target="_blank" rel="noopener noreferrer">Florida International University</a></span>, pursuing a BS in Computer Science. I love speaking with others and working with enthusiastic, hardworking, and creative people. In my free time I&apos;ve helped others in their career goals, assisted numerous local software projects and developer groups, and dabbled in Robotics, AI, and lots of Full-Stack Web, Mobile, and Cloud development efforts.
             </p>
             <div className='pt-1'>
               <h3 className='text-black dark:text-white text-sm roboto-bold tracking-wide'>Disclaimer:</h3>
@@ -35,7 +35,7 @@ const AboutSection = (props: AboutProps) => {
               </p>
             </div>
             <p className='text-black/75 dark:text-white/70 text-[clamp(0.85rem,0.78rem+0.35vw,0.95rem)]'>
-              For more about my work and background, visit my <span className='text-[var(--accent-bright)] roboto-medium'><a href="https://www.linkedin.com/in/pablovaldes01/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>. Thank you!
+              For more about my work and background, visit my <span className='text-[var(--accent-bright)] roboto-medium underline underline-offset-2 decoration-[var(--accent-deep)] hover:decoration-[var(--accent-bright)]'><a href="https://www.linkedin.com/in/pablovaldes01/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>. Thank you!
             </p>
           </div>
 

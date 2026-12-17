@@ -34,7 +34,7 @@ type HeaderProps = {
   };
 
   return (
-    <header id='header' className="sticky top-0 z-40 h-auto w-full max-sm:px-3 flex justify-center backdrop-blur-md bg-[#f5efe6]/75 dark:bg-[#0e0e10]/60 border-b border-black/10 dark:border-white/10 text-black dark:text-white">
+    <header id='header' className="site-header sticky top-0 z-40 h-auto w-full max-sm:px-3 flex justify-center text-black dark:text-white">
       <nav className="layout-container mx-auto flex items-center justify-between py-2.5 px-4">
         {/* Title */}
         <div className="flex items-center w-1/4 max-lg:w-1/2 max-[520px]:hidden gap-5 justify-start">

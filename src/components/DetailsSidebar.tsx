@@ -58,7 +58,7 @@ const DetailsSidebar = () => {
   return (
     <>
     {/* Desktop Nav */}
-    <nav className={`${darkMode && "dark"} h-screen w-[70px] ${darkMode ? 'bg-[#0e0e10]/55 border-white/10' : 'bg-[#f5efe6]/60 border-black/10'} backdrop-blur-md border-r text-black dark:text-white fixed max-[430px]:hidden z-30`}>
+    <nav className={`${darkMode && "dark"} h-screen w-[70px] ${darkMode ? 'bg-black/55 border-white/10' : 'bg-white/60 border-black/10'} backdrop-blur-md border-r text-black dark:text-white fixed max-[430px]:hidden z-30`}>
       <div className='flex flex-col gap-8 h-full flex-1 items-center pt-20'>
 
         <div className='flex flex-col gap-6 items-center'>
@@ -113,7 +113,7 @@ const DetailsSidebar = () => {
       <div onClick={toggleMobileMenu} className="absolute inset-0 bg-transparent" />
       {/* sliding panel */}
       <div
-        className={`absolute top-0 left-0 h-full w-[300px] max-w-[82vw] flex flex-col bg-[#f6efe4]/97 dark:bg-[#0c0c10]/97 backdrop-blur-xl border-r border-black/10 dark:border-white/15 shadow-2xl transition-transform duration-300 ease-out ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`absolute top-0 left-0 h-full w-[300px] max-w-[82vw] flex flex-col bg-[#f7f7f5]/97 dark:bg-[#080808]/97 backdrop-blur-xl border-r border-black/10 dark:border-white/15 shadow-2xl transition-transform duration-300 ease-out ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}`}
       >
         <div className='flex items-center justify-between px-4 py-4 border-b border-black/10 dark:border-white/10'>
           <h2 className='text-[0.7rem] uppercase tracking-[0.22em] roboto-bold text-black/50 dark:text-white/50'>Projects</h2>

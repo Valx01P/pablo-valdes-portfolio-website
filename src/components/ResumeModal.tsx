@@ -32,16 +32,16 @@ const ResumeModal = () => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[580px] h-[92vh] flex flex-col rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-[#0c0c10]"
+        className="w-full max-w-[580px] h-[92vh] flex flex-col rounded-xl overflow-hidden shadow-2xl border border-white/10 bg-[#080808]"
       >
         {/* toolbar */}
-        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#0c0c10] border-b border-white/10">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 bg-[#080808] border-b border-white/10">
           <h2 className="text-white roboto-bold text-sm shrink-0">Resume</h2>
           <div className="flex items-center gap-2">
             <a
             href={PDF}
               download
-              className="text-xs roboto-medium px-2.5 sm:px-3 py-1.5 rounded-md text-[var(--accent-bright)] border border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white transition-colors whitespace-nowrap"
+              className="text-xs roboto-medium px-2.5 sm:px-3 py-1.5 rounded-md text-white border border-white/70 hover:bg-white hover:text-black transition-colors whitespace-nowrap"
             >
               Download
             </a>

@@ -14,7 +14,7 @@ export default function Home() {
   const { darkMode, toggleDarkMode, swagMode, toggleSwagMode } = useTheme();
 
   return ( //if darkMode is true, add the dark class to the main element
-    <main className={`${darkMode && "dark"} bg-transparent text-black dark:text-white h-auto`}>
+    <main className={`${darkMode && "dark"} ${swagMode ? "swag-on" : ""} bg-transparent text-black dark:text-white h-auto`}>
       <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} swagMode={swagMode} />
       <HeroSection darkMode={darkMode} swagMode={swagMode} />
       <ExperienceSection darkMode={darkMode} swagMode={swagMode} />
